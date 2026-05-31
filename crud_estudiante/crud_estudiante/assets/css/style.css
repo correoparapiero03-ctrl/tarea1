@@ -1,0 +1,271 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Estilo general de toda la pagina. */
+body {
+    margin: 0;
+    background: #f4f6f8;
+    color: #1f2937;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Centra el contenido y deja aire a los lados. */
+.container {
+    width: min(1100px, calc(100% - 32px));
+    margin: 40px auto;
+}
+
+/* Ordena el titulo y el boton principal. */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+h1 {
+    margin: 0;
+    color: #111827;
+    font-size: 28px;
+}
+
+/* Botones principales del sistema. */
+.button {
+    display: inline-block;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #ffffff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #1d4ed8;
+}
+
+.button-secondary {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.button-secondary:hover {
+    background: #d1d5db;
+}
+
+/* Cajas blancas para tabla y formularios. */
+.table-wrapper,
+.form-card {
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* Caja del buscador de estudiantes. */
+.search-panel {
+    margin-bottom: 18px;
+    padding: 18px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.search-group {
+    max-width: 520px;
+}
+
+/* Tabla donde se muestran los registros. */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #eef2ff;
+    color: #111827;
+    font-weight: 700;
+}
+
+tbody tr:hover {
+    background: #f9fafb;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* Mensaje que aparece cuando la busqueda no encuentra datos. */
+.empty-row td {
+    padding: 22px;
+    color: #64748b;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Botones de editar y eliminar dentro de la tabla. */
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 74px;
+    padding: 7px 10px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.action-edit {
+    border-color: #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.action-edit:hover {
+    border-color: #60a5fa;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.action-delete {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.action-delete:hover {
+    border-color: #f87171;
+    background: #fee2e2;
+    color: #7f1d1d;
+}
+
+/* Presentacion de formularios. */
+.form-card {
+    max-width: 640px;
+    padding: 24px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: #374151;
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #111827;
+    font: inherit;
+}
+
+input:focus {
+    border-color: #2563eb;
+    outline: 3px solid rgba(37, 99, 235, 0.18);
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+/* Botones para avanzar o retroceder en la tabla. */
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.pagination[hidden] {
+    display: none;
+}
+
+.pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+/* Caja roja suave para mostrar errores de validacion. */
+.error-box {
+    max-width: 640px;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.error-box ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+}
+
+/* Ajustes para celulares y pantallas pequenas. */
+@media (max-width: 700px) {
+    .container {
+        width: min(100% - 20px, 1100px);
+        margin: 24px auto;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-actions {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .form-card {
+        padding: 18px;
+    }
+}
